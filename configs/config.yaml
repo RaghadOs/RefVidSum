@@ -1,0 +1,49 @@
+# RefVidSum Configuration
+
+# Hardware/Environment
+device: cuda
+cache_dir: null  # null = use HuggingFace default (~/.cache), or specify path like "/path/to/cache"
+
+# Model Paths
+models:
+  stable_diffusion: "runwayml/stable-diffusion-v1-5"
+  blip: "Salesforce/blip-image-captioning-base"
+  fashion_clip: "patrickjohncyh/fashion-clip"
+  stella: "NovaSearch/stella_en_400M_v5"
+  gemini_model: "gemini-2.5-flash"
+
+# Video Processing
+video:
+  step_for_sampling: 1  # Frame sampling step (1 = every frame, 30 = every 30th frame)
+
+# Reference Image Generation
+reference:
+  num_images: 6           # Number of images to generate with Stable Diffusion
+  steps: 28               # Number of diffusion inference steps
+  guidance: 7.0           # Guidance scale for classifier-free guidance
+  seed: 123               # Random seed for reproducibility
+  height: 512             # Image height in pixels
+  width: 512              # Image width in pixels
+  negative_prompt: "blurry, low quality, watermark, artifacts"
+
+# Frame Selection
+selection:
+  score_threshold: 0.4    # Score threshold for frame selection
+  threshold_ref: 0.30     # Reference image CLIP similarity threshold (0-1)
+  threshold_cap: 0.30     # Caption-query STELLA similarity threshold (0-1)
+
+# Embeddings and Models
+embeddings:
+  caption_batch_size: 8   # Batch size for BLIP captioning
+  caption_max_tokens: 30  # Max tokens for caption generation
+  clip_batch_size: 16     # Batch size for CLIP image embeddings
+  stella_batch_size: 64   # Batch size for STELLA text embeddings
+  fusion_w_cap: 0.7       # Weight for caption text in CLIP fusion (0-1)
+  fusion_w_ref: 0.3       # Weight for reference image in CLIP fusion (0-1)
+
+# Data Paths
+paths:
+  base_dir: ""
+  videos_dir: "data/videos"
+  jsonl_path: "data/annotations/qvh_subset.jsonl"
+  output_dir: "data/outputs"
