@@ -22,7 +22,7 @@ RefVidSum is a query-focused video summarization system that generates summaries
 1. **Clone repository:**
 ```bash
 git clone https://github.com/RaghadOs/RefVidSum.git
-cd reference-guided-video-summary
+cd RefVidSum
 ```
 
 2. **Install dependencies:**
