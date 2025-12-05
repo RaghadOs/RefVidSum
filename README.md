@@ -84,7 +84,7 @@ Edit `configs/config.yaml` to adjust parameters. Key settings:
 - `fusion_w_ref`: Weight for reference image in CLIP fusion, 0-1 (default: 0.3)
 
 **Parameter Interpretations:**
-- `target_k`: Controls summary length - higher values produce longer summaries
+- `target_k`: Frame selection threshold — higher values make selection more strict.
 - `threshold_ref`/`threshold_cap`: Higher thresholds = more selective frame categorization
 - `fusion_w_cap`/`fusion_w_ref`: Balance between query text and visual reference (sum should be 1.0)
 - `cache_dir`: Set to a specific path if you want to control where models are downloaded
